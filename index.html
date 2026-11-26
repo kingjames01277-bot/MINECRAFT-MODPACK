@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Oliver's Modpack | Minecraft 26.3</title>
+
+<meta name="description" content="Download Oliver's Minecraft Java 26.3 Fabric survival modpack.">
+<meta name="theme-color" content="#101810">
+
+<style>
+:root {
+    --green: #62e875;
+    --dark: #101810;
+    --panel: #19251d;
+    --light: #dce9dc;
+    --muted: #a6b6a7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #142018;
+    border-bottom: 1px solid #304334;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #ddd;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+        linear-gradient(rgba(10,20,12,.82), rgba(10,20,12,.95)),
+        radial-gradient(circle at center, #315c36, #101810);
+}
+
+.badge {
+    background: #23442b;
+    color: var(--green);
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.download-btn {
+    display: inline-block;
+    background: var(--green);
+    color: #102014;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 15px 35px;
+    border-radius: 7px;
+    transition: .3s;
+}
+
+.download-btn:hover {
+    background: #8bfa99;
+    transform: translateY(-3px);
+}
+
+.version {
+    margin-top: 18px;
+    color: #b9c9ba;
+    font-size: 14px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--panel);
+    border: 1px solid #304334;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.feature-card .icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.feature-card h3 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+/* MODS */
+
+.mods-section {
+    background: #142018;
+}
+
+.mod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 17px;
+}
+
+.mod-card {
+    background: #202e24;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #344a38;
+    transition: .3s;
+}
+
+.mod-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.mod-card h3 {
+    color: var(--green);
+    margin-bottom: 6px;
+}
+
+.mod-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mod-tag {
+    display: inline-block;
+    background: #304a35;
+    padding: 4px 9px;
+    border-radius: 5px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: #c5f5ca;
+}
+
+/* REQUIREMENTS */
+
+.requirements {
+    max-width: 750px;
+    margin: auto;
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid #304334;
+}
+
+.requirements ul {
+    list-style: none;
+}
+
+.requirements li {
+    padding: 10px 0;
+    border-bottom: 1px solid #304334;
+}
+
+.requirements li::before {
+    content: "✔ ";
+    color: var(--green);
+}
+
+/* INSTALLATION */
+
+.steps {
+    max-width: 800px;
+    margin: auto;
+}
+
+.step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 25px;
+    background: var(--panel);
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.step-number {
+    background: var(--green);
+    color: #102014;
+    font-weight: bold;
+    min-width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.step h3 {
+    color: var(--green);
+    margin-bottom: 5px;
+}
+
+/* NOTICE */
+
+.notice {
+    max-width: 800px;
+    margin: auto;
+    background: #342d18;
+    border: 1px solid #79652c;
+    padding: 22px;
+    border-radius: 10px;
+    color: #f2e5b9;
+}
+
+/* FOOTER */
+
+footer {
+    background: #090e0a;
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+footer strong {
+    color: var(--green);
+}
+
+@media(max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        font-size: 13px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .step {
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">⛏ OLIVER'S MODPACK</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#mods">Mods</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#install">Installation</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="badge">MINECRAFT FABRIC MODPACK FOR AYUSHMAN PATHAK</div>
+
+    <h1>YOUR WORLD.<br>AYUSHMAN PATHAK<BR>PART-1<br><span>YOUR ADVENTURE.</span></h1>
+
+    <p>
+        Experience our custom Minecraft survival world
+        with a collection of useful mods, new features
+        and multiplayer support.
+    </p>
+
+    <a class="download-btn"
+       href="./a.zip"
+       download>
+       ⬇ DOWNLOAD MODPACK
+    </a>
+    
+
+
+    <div class="version">
+        Minecraft Java 26.3 | Fabric Loader | Version 1.0
+    </div>
+
+</header>
+
+<!-- FEATURES -->
+
+<section>
+
+    <h2 class="section-title">WHAT'S INCLUDED?</h2>
+
+    <p class="section-subtitle">
+        Everything needed for our modded survival experience.
+    </p>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="icon">🌍</div>
+            <h3>Survival Experience</h3>
+            <p>Explore and enjoy our shared survival world.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">⚙️</div>
+            <h3>Fabric Powered</h3>
+            <p>Built around the Fabric mod loader.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🪑</div>
+            <h3>Furniture</h3>
+            <p>Add decorative furniture to your builds.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🤝</div>
+            <h3>Multiplayer</h3>
+            <p>Play together using our e4mc setup.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MODS -->
+
+<section class="mods-section" id="mods">
+
+    <h2 class="section-title">INCLUDED MODS</h2>
+
+    <p class="section-subtitle">
+        A selection of mods included in the modpack.
+    </p>
+
+    <div class="mod-grid" id="mod-list"></div>
+
+</section>
+
+<!-- REQUIREMENTS -->
+
+<section id="requirements">
+
+    <h2 class="section-title">SYSTEM REQUIREMENTS</h2>
+
+    <p class="section-subtitle">
+        Check these before installing.
+    </p>
+
+    <div class="requirements">
+
+        <ul>
+            <li>Minecraft Java Edition 26.3</li>
+            <li>Fabric Loader compatible with 26.3</li>
+            <li>Java runtime compatible with your Minecraft version</li>
+            <li>All required mod dependencies</li>
+            <li>Internet connection for multiplayer</li>
+            <li>Enough storage for Minecraft and the modpack</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- INSTALLATION -->
+
+<section id="install">
+
+    <h2 class="section-title">HOW TO INSTALL</h2>
+
+    <p class="section-subtitle">
+        Follow these steps to get started.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div>
+                <h3>Download the Modpack</h3>
+                <p>Click the download button above to get the ZIP file.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <div>
+                <h3>Install Minecraft 26.3</h3>
+                <p>Make sure you have Minecraft Java Edition 26.3 installed.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <div>
+                <h3>Install Fabric</h3>
+                <p>Install the matching Fabric Loader version.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <div>
+                <h3>Install the Mods</h3>
+                <p>Extract the ZIP and follow its included installation instructions. Place the mod JAR files in the correct mods folder.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">5</div>
+            <div>
+                <h3>Launch Minecraft</h3>
+                <p>Select your Fabric profile and launch the game.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">6</div>
+            <div>
+                <h3>Join the World</h3>
+                <p>Ask the host for the current e4mc multiplayer address.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NOTICE -->
+
+<section>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        Both players should use compatible Minecraft,
+        Fabric and gameplay mod versions. Some mods
+        require additional libraries or dependencies.
+        Check the included README before launching.
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p><strong>OLIVER'S MODPACK</strong></p>
+
+    <p>Minecraft Java Edition 26.3 | Fabric</p>
+
+    <p>Made for our survival adventure.</p>
+
+    <p style="margin-top:15px;font-size:12px;">
+        This is an unofficial community modpack.
+        Minecraft and third-party mods belong to their respective owners.
+    </p>
+
+</footer>
+
+<script>
+
+// MOD LIST
+// Update this list to match the actual ZIP contents.
+
+const mods = [
+    {
+        name: "Fabric API",
+        description: "A required library for many Fabric mods."
+    },
+    {
+        name: "e4mc",
+        description: "Share a singleplayer world with friends."
+    },
+    {
+        name: "Sodium",
+        description: "Improves Minecraft rendering performance."
+    },
+    {
+        name: "Xaero's Minimap",
+        description: "Adds a minimap to your game."
+    },
+    {
+        name: "Ore Vein Miner",
+        description: "Helps mine connected ore blocks."
+    },
+    {
+        name: "Tree Vein Miner",
+        description: "Helps collect trees more efficiently."
+    },
+    {
+        name: "Macaw's Furniture",
+        description: "Adds decorative furniture."
+    },
+    {
+        name: "Macaw's Paintings",
+        description: "Adds more painting options."
+    },
+    {
+        name: "Mod Menu",
+        description: "View installed mods in Minecraft."
+    },
+    {
+        name: "Cloth Config",
+        description: "Configuration library for supported mods."
+    },
+    {
+        name: "Full Brightness",
+        description: "Brightness utility."
+    },
+    {
+        name: "TrashSlot",
+        description: "Adds a trash slot to the inventory."
+    }
+];
+
+const modList = document.getElementById("mod-list");
+
+mods.forEach(mod => {
+
+    const card = document.createElement("div");
+    card.className = "mod-card";
+
+    const title = document.createElement("h3");
+    title.textContent = mod.name;
+
+    const description = document.createElement("p");
+    description.textContent = mod.description;
+
+    const tag = document.createElement("span");
+    tag.className = "mod-tag";
+    tag.textContent = "FABRIC MOD";
+
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(tag);
+
+    modList.appendChild(card);
+
+});
+
+</script>
+
+</body>
+</html>
